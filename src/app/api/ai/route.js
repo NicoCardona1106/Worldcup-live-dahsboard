@@ -155,8 +155,9 @@ export async function POST(request) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 400,
+        model: "claude-sonnet-5-6",
+        max_tokens: 2048, // el razonamiento (siempre activo en 5.6) cuenta dentro del tope
+        output_config: { effort: "low" },
         system: systemPrompt,
         messages,
       }),
